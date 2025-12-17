@@ -3,9 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Windows.Forms;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 
-namespace Viajes.View
+namespace ViajesWPF.View.Views
 {
     internal class UiHelpers
     {
@@ -14,8 +16,8 @@ namespace Viajes.View
             MessageBox.Show(
                 ex.Message,
                 "Error",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
+                MessageBoxButton.OK,
+                MessageBoxImage.Error
             );
         }
 
@@ -24,8 +26,8 @@ namespace Viajes.View
             MessageBox.Show(
                 "Error de base de datos:\n" + ex.Message,
                 "Error de base de datos",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Error
+                MessageBoxButton.OK,
+                MessageBoxImage.Error
             );
         }
     }

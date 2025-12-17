@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace Viajes.View.Properties
+namespace ViajesWPF.View.Properties
 {
 
 

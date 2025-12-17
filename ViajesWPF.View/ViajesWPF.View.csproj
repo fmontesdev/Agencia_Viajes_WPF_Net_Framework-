@@ -5,12 +5,14 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{88BFB9D6-5C18-4566-8C6E-468F3C8F5D8B}</ProjectGuid>
+    <ProjectGuid>{B2DCEF0C-A5A4-446E-B672-AAE7E829C6B2}</ProjectGuid>
     <OutputType>WinExe</OutputType>
-    <RootNamespace>Viajes.View</RootNamespace>
-    <AssemblyName>Viajes.View</AssemblyName>
+    <RootNamespace>ViajesWPF.View</RootNamespace>
+    <AssemblyName>ViajesWPF.View</AssemblyName>
     <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <WarningLevel>4</WarningLevel>
     <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
     <Deterministic>true</Deterministic>
     <NuGetPackageImportStamp>
@@ -44,103 +46,104 @@
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="Microsoft.CSharp" />
     <Reference Include="System.Core" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
-    <Reference Include="Microsoft.CSharp" />
-    <Reference Include="System.Data" />
-    <Reference Include="System.Deployment" />
-    <Reference Include="System.Drawing" />
     <Reference Include="System.Net.Http" />
-    <Reference Include="System.Windows.Forms" />
-    <Reference Include="System.Xml" />
+    <Reference Include="System.Xaml">
+      <RequiredTargetFramework>4.0</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="WindowsBase" />
+    <Reference Include="PresentationCore" />
+    <Reference Include="PresentationFramework" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="UiHelpers.cs" />
-    <Compile Include="FrmNuevaReserva.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmNuevaReserva.Designer.cs">
-      <DependentUpon>FrmNuevaReserva.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmNuevoViaje.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmNuevoViaje.Designer.cs">
-      <DependentUpon>FrmNuevoViaje.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmNuevoCliente.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmNuevoCliente.Designer.cs">
-      <DependentUpon>FrmNuevoCliente.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmReservas.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmReservas.Designer.cs">
-      <DependentUpon>FrmReservas.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmViajes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmViajes.Designer.cs">
-      <DependentUpon>FrmViajes.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmClientes.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmClientes.Designer.cs">
-      <DependentUpon>FrmClientes.cs</DependentUpon>
-    </Compile>
-    <Compile Include="FrmInicio.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="FrmInicio.Designer.cs">
-      <DependentUpon>FrmInicio.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Program.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
-    <EmbeddedResource Include="FrmClientes.resx">
-      <DependentUpon>FrmClientes.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmInicio.resx">
-      <DependentUpon>FrmInicio.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmNuevaReserva.resx">
-      <DependentUpon>FrmNuevaReserva.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmNuevoCliente.resx">
-      <DependentUpon>FrmNuevoCliente.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmNuevoViaje.resx">
-      <DependentUpon>FrmNuevoViaje.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmReservas.resx">
-      <DependentUpon>FrmReservas.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="FrmViajes.resx">
-      <DependentUpon>FrmViajes.cs</DependentUpon>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Properties\Resources.resx">
-      <Generator>ResXFileCodeGenerator</Generator>
-      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    <ApplicationDefinition Include="App.xaml">
+      <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
-    </EmbeddedResource>
+    </ApplicationDefinition>
+    <Compile Include="UiHelpers.cs" />
+    <Compile Include="Views\ClientesView.xaml.cs">
+      <DependentUpon>ClientesView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\DashboardView.xaml.cs">
+      <DependentUpon>DashboardView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\NuevaReservaWindow.xaml.cs">
+      <DependentUpon>NuevaReservaWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\NuevoClienteWindow.xaml.cs">
+      <DependentUpon>NuevoClienteWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Windows\NuevoViajeWindow.xaml.cs">
+      <DependentUpon>NuevoViajeWindow.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ReservasView.xaml.cs">
+      <DependentUpon>ReservasView.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Views\ViajesView.xaml.cs">
+      <DependentUpon>ViajesView.xaml</DependentUpon>
+    </Compile>
+    <Page Include="MainWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="App.xaml.cs">
+      <DependentUpon>App.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="MainWindow.xaml.cs">
+      <DependentUpon>MainWindow.xaml</DependentUpon>
+      <SubType>Code</SubType>
+    </Compile>
+    <Page Include="Views\ClientesView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\DashboardView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\NuevaReservaWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\NuevoClienteWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Windows\NuevoViajeWindow.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ReservasView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Views\ViajesView.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Properties\AssemblyInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
-    <None Include="packages.config" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
     <Compile Include="Properties\Settings.Designer.cs">
       <AutoGen>True</AutoGen>
       <DependentUpon>Settings.settings</DependentUpon>
       <DesignTimeSharedInput>True</DesignTimeSharedInput>
     </Compile>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <None Include="packages.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
   </ItemGroup>
   <ItemGroup>
     <None Include="App.config" />
